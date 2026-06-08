@@ -1,0 +1,4 @@
+biblioteca.exe
+biblioteca.dat
+*.o
+.vscode/ipch/

@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar BibliotecaRaylib",
+      "type": "process",
+      "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "args": [
+        "${workspaceFolder}\\BibliotecaRaylib\\src\\main.c",
+        "${workspaceFolder}\\BibliotecaRaylib\\src\\biblioteca.c",
+        "${workspaceFolder}\\BibliotecaRaylib\\src\\ui.c",
+        "-o",
+        "${workspaceFolder}\\BibliotecaRaylib\\biblioteca.exe",
+        "-I${workspaceFolder}\\BibliotecaRaylib\\src",
+        "-IC:\\msys64\\ucrt64\\include",
+        "-LC:\\msys64\\ucrt64\\lib",
+        "-lraylib",
+        "-lopengl32",
+        "-lgdi32",
+        "-lwinmm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\BibliotecaRaylib",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Ejecutar BibliotecaRaylib",
+      "type": "process",
+      "command": "${workspaceFolder}\\BibliotecaRaylib\\biblioteca.exe",
+      "options": {
+        "cwd": "${workspaceFolder}\\BibliotecaRaylib",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Compilar y ejecutar BibliotecaRaylib",
+      "dependsOn": [
+        "Compilar BibliotecaRaylib",
+        "Ejecutar BibliotecaRaylib"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
